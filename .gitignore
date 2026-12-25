@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.jks
+*.keystore
+keystore.properties
+*.p12
+*.pem
+.env*
+
+# Interview notes and tester contacts: never commit
+private/
+*.log
