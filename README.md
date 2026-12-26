@@ -1,4 +1,6 @@
-# Conduit bending calculator (name to be decided)
+# Wireman Bend
+
+A conduit bending calculator for electricians.
 
 See the [PRD](PRD.md).
 
@@ -39,4 +41,4 @@ When a library changes, record its fingerprint and review the change to `gradle/
 .\gradlew.bat --write-verification-metadata sha256 :app:lintDebug :app:assembleDebug :app:assembleRelease :app:testDebugUnitTest :core:bend-engine:test
 ```
 
-Before the first upload to Google Play, choose the app name and replace the placeholder `applicationId` in `app/build.gradle.kts`. It cannot be changed afterwards.
+Before the first upload to Google Play, confirm the name with a trademark search and replace the placeholder `applicationId` in `app/build.gradle.kts`. It cannot be changed afterwards.

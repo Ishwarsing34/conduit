@@ -14,8 +14,8 @@ android {
         applicationId = "dev.placeholder.conduitbending"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         // Shown in Settings as "Report a wrong result". Left empty, the button is hidden.
         buildConfigField("String", "SUPPORT_EMAIL", "\"\"")
     }

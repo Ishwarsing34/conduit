@@ -1,6 +1,6 @@
-# PRD: Conduit bending calculator (name to be decided)
+# PRD: Wireman Bend, a conduit bending calculator
 
-**Version:** 0.5 draft, 25 December 2026
+**Version:** 0.6 draft, 25 December 2026
 **Platform:** Android, Google Play
 **Price:** version 1 is completely free: no payments, ads, accounts or locked features
 
@@ -313,7 +313,7 @@ If this fails, change the idea before building the screens.
 
 ## 12. Open decisions
 
-1. App name, after Play Store and trademark checks
+1. App name: "Wireman Bend" is the working name, with the store title "Wireman Bend: Conduit Bending". No app with this name was found on Google Play or in a web search on 25 December 2026. A trademark search is still needed before launch
 2. The expert electrician
 3. Developer account type and creation date
 4. A separate private repository for the code

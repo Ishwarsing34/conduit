@@ -59,7 +59,7 @@ private val tabs = listOf(
 )
 
 private fun titleOf(route: String, state: AppState): String = when (route.substringBefore(":")) {
-    "bends" -> "Conduit Bending"
+    "bends" -> "Wireman Bend"
     "bend" -> Kind.valueOf(route.substringAfter(":")).title
     "saved" -> state.history.find { "${it.id}" == route.substringAfter(":") }?.bend?.title() ?: "Saved bend"
     "angles" -> "Angle helper"

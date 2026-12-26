@@ -33,6 +33,26 @@ import java.io.File
 class ScreensTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
+    /** AndroidX keeps the first Application it sees. Forget it, or the next test would use this test's database. */
+    @org.junit.After fun forgetApplication() {
+        androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory::class.java.getDeclaredField("_instance").apply { isAccessible = true }.set(null, null)
+    }
+
+    private fun assertFreshStart() {
+        val model = androidx.lifecycle.ViewModelProvider(ui.activity)[AppModel::class.java]
+        ui.waitUntil(5000) { ui.waitForIdle(); model.state.loaded }
+        assertEquals(len("5"), model.state.bender.takeUp)
+        assertEquals(emptyList<SavedBend>(), model.state.history)
+    }
+    @Test fun freshStartOne() { assertFreshStart(); changeEverything() }
+    @Test fun freshStartTwo() { assertFreshStart(); changeEverything() }
+    private fun changeEverything() {
+        val model = androidx.lifecycle.ViewModelProvider(ui.activity)[AppModel::class.java]
+        val b = model.state.bender
+        ui.runOnUiThread { model.saveBender(b.id, b.name, b.conduit, len("6-1/4")) }
+        ui.waitUntil(5000) { ui.waitForIdle(); model.state.bender.takeUp == len("6-1/4") }
+    }
+
     private fun ready() = ui.waitUntil(10_000) { ui.onAllNodesWithText("Your bender").fetchSemanticsNodes().isNotEmpty() }
     private fun tap(text: String) { ui.onAllNodesWithText(text).onFirst().performClick(); ui.waitForIdle() }
     private fun scrollTap(text: String) { ui.onNodeWithText(text).performScrollTo().performClick(); ui.waitForIdle() }
@@ -51,7 +71,7 @@ class ScreensTest {
     }
 
     @Test fun offsetFromStartToHistory() {
-        ready(); photo("1-bends"); offset(); photo("3-offset")
+        ready(); see("Wireman Bend"); assertEquals("Wireman Bend", ui.activity.getString(R.string.app_name)); photo("1-bends"); offset(); photo("3-offset")
         ui.onNodeWithText("Bend 1: mark 2, at 22-1/2\"").performScrollTo()
         ui.onNodeWithText("Turn the pipe over", substring = true).performScrollTo(); photo("4-steps")
         scrollTap("Show the maths"); see("1.4142"); ui.onNodeWithText("Total bend").performScrollTo(); photo("5-maths")
